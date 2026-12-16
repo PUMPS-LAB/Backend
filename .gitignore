@@ -1,0 +1,6 @@
+/target/
+mosquitto/data/
+mosquitto/log/
+.env
+.env.*
+!.env.example

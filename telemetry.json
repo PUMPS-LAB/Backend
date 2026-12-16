@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "pump_id": "p01",
+  "boot_id": "b003",
+  "seq": 42,
+  "state": "RUN",
+  "vib_rms_g": [0.08, 0.10, 0.06],
+  "current_rms_a": 2.9,
+  "temp_c": 37.2,
+  "quality": "OK"
+}
