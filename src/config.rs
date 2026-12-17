@@ -1,12 +1,21 @@
-pub struct Config {  //pub pour que les champs soient accessibles depuis d'autres modules
-    pub mqtt_host: String, //pub pour que les champs soient accessibles depuis d'autres modules
+pub struct Config {
+    pub mqtt_host: String,
     pub mqtt_port: u16,
+    pub mqtt_username: String,
+    pub mqtt_password: String,
 }
+
 impl Config {
     pub fn new() -> Self {
+        dotenvy::dotenv().ok();
+
         Self {
             mqtt_host: String::from("localhost"),
             mqtt_port: 1883,
+            mqtt_username: std::env::var("MQTT_USERNAME")
+                .expect("MQTT_USERNAME missing"),
+            mqtt_password: std::env::var("MQTT_PASSWORD")
+                .expect("MQTT_PASSWORD missing"),
         }
     }
 }
